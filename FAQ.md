@@ -2,11 +2,11 @@
 
 [中文](#中文) · [English](#english) · [Wiki 首页 / Home](https://github.com/XHToken/Spark-X2.5/wiki)
 
-本页整理常见问题、维护者答复和社区经验，迁自 [issue #10](https://github.com/XHToken/Spark-X2.5/issues/10)。各条目附有来源，具体环境与后续讨论请查看原链接。
+本页整理常见问题、维护者答复和社区经验，最初迁自 [issue #10](https://github.com/XHToken/Spark-X2.5/issues/10)，此后持续补充社区交流群中的高频问题。各条目附有来源，具体环境与后续讨论请查看原链接。
 
-This FAQ collects common questions, maintainer answers and community reports, migrated from [issue #10](https://github.com/XHToken/Spark-X2.5/issues/10). Follow each source link for the environment, limitations and ongoing discussion.
+This FAQ collects common questions, maintainer answers and community reports. It was first migrated from [issue #10](https://github.com/XHToken/Spark-X2.5/issues/10) and is updated with recurring questions from the community support groups. Follow each source link for the environment, limitations and ongoing discussion.
 
-最后核对 / Last checked: 2026-09-10.
+最后核对 / Last checked: 2026-09-29.
 
 ---
 
@@ -105,6 +105,72 @@ Spark-X2.5 的支持**尚未合入上游 LLaMA-Factory**，请使用官方 fork�
 
 > 社区实测数据，非官方性能指标。来源：[#5](https://github.com/XHToken/Spark-X2.5/issues/5)
 
+### 9. 怎么用 Ollama、LM Studio、Unsloth 或手机 App 直接运行？
+
+以下工具已原生支持 Spark-X2.5，无需再自行编译 fork 或替换运行时：
+
+- **Ollama**：更新到 **v0.34.1 或以上**（2026-09-15 起原生支持），然后一键运行：
+
+  ```bash
+  ollama run SparkLLM/Spark-X2.5-1.7B
+  # 或
+  ollama run SparkLLM/Spark-X2.5-4B
+  ```
+
+  Ollama 模型库中的这两个模型目前只有 `latest` 一个标签，为未量化权重（4B 约 8.2 GB）。显存或内存有限时，可以用 Ollama 直接拉取 Hugging Face 上的官方 GGUF 量化，例如 `ollama run hf.co/XHToken/Spark-X2.5-4B-GGUF:Q4_K_M`。
+- **LM Studio**：0.4.0 或以上，搜索 "Spark-X2.5" 下载后即可对话；命令行可用 `lms chat spark-x2.5`。
+- **Unsloth Studio**：最新版支持 Spark-X2.5 GGUF 原生推理。
+- **PocketPal AI**：iOS（App Store）与 Android（Google Play）版已原生支持，可在手机上本地运行。
+
+> 来源：[README Release 记录与本地运行说明](https://github.com/XHToken/Spark-X2.5#release)。
+
+### 10. 显存 / 内存有限，该选哪个版本？模型文件大小就是需要的显存吗？
+
+官方 GGUF 文件大小参考：
+
+| 模型 | Q4_K_M | Q8_0 | 未量化（BF16） |
+| --- | ---: | ---: | ---: |
+| Spark-X2.5-4B | 2.6 GB | 4.4 GB | 8.2 GB |
+| Spark-X2.5-1.7B | 1.1 GB | 1.8 GB | 3.4 GB |
+
+- 同一种运行时只需下载**一个**量化文件，不必把所有版本都下载下来。
+- 文件大小**不等于**所需显存：运行时还要为上下文的 KV Cache 等分配内存，而且上下文越长占用越多。显存较小时请先限制上下文长度（如 llama.cpp 的 `-c`、Ollama 的 `num_ctx`）。
+- 4 GB 左右显存建议先试 4B `Q4_K_M` 或 1.7B `Q8_0`；显存不够时，运行时可能退回 CPU 推理，速度会明显下降。
+- 使用 vLLM / SGLang 时，也可以选择 Hugging Face 上的 FP8 / INT8 权重。
+
+> 来源：[Spark-X2.5-4B-GGUF](https://huggingface.co/XHToken/Spark-X2.5-4B-GGUF/tree/main)、[Spark-X2.5-1.7B-GGUF](https://huggingface.co/XHToken/Spark-X2.5-1.7B-GGUF/tree/main) 文件列表；社区交流群答疑。
+
+### 11. 16 GB 显存大约能跑多长的上下文？
+
+社区经验：4B 量化模型配合 **KV Cache Q8 量化**，16 GB 显存大约可以跑到 **500K** 上下文。实际上限还与推理框架、量化方式和并发数有关，请以自己环境的实测为准。手机等低内存端侧设备目前还没有可参考的长上下文实测数据，欢迎补充。
+
+> 社区实测经验，非官方性能指标。来源：社区交流群反馈。
+
+### 12. 接入 OpenClaw 等需要工具调用的 Agent 时，提示模型不支持 tools？
+
+有社区用户（2026-09-08）通过 Ollama 接入时发现，模型的 capabilities 只有 `completion`、没有 `tools`，因此只能用于纯对话，无法驱动需要工具调用的 Agent；当时的服务器仅用 CPU 推理，单次响应约 80 秒，也难以支撑 Agent 的多轮调用。
+
+需要工具调用时，建议使用已配置工具调用解析器的 OpenAI 兼容服务：
+
+- **SGLang**：README 中的启动示例已包含 `--tool-call-parser spark25`；
+- **vLLM**：安装 [Spark 插件](https://github.com/XHToken/Spark-plugin)后，启动时加上 `--enable-auto-tool-choice --tool-call-parser spark25`（解析器名称是 `spark25`，不是 `spark2_5`）。
+
+如果你在 Ollama v0.34.1+ 上验证了工具调用，欢迎[提交 issue](https://github.com/XHToken/Spark-X2.5/issues/new) 反馈结果。
+
+> 来源：社区交流群反馈；[README SGLang 部署示例](https://github.com/XHToken/Spark-X2.5#sglang)；[Spark-plugin README](https://github.com/XHToken/Spark-plugin#readme)。
+
+### 13. 日常对话时 thinking 会反复自问、陷入循环？
+
+thinking 默认开启。社区用户反馈，在日常问答中它偶尔会反复自我追问、陷入循环，而关闭 thinking 后回答更稳定。对于不需要长推理的请求，可以按请求关闭：
+
+```json
+"chat_template_kwargs": {"enable_thinking": false}
+```
+
+这与第 4 条"简单信息提取任务建议关闭 thinking"的结论一致。如果能稳定复现循环，请附最小 prompt、模型版本、推理框架与原始输出[提交 issue](https://github.com/XHToken/Spark-X2.5/issues/new)。
+
+> 来源：[README 关于关闭 thinking 的说明](https://github.com/XHToken/Spark-X2.5#sglang)；社区交流群反馈。
+
 ---
 
 ## English
@@ -201,6 +267,72 @@ Community results for **Spark-X2.5-1.7B BF16** on an H200 (batch=1, TP=1), for r
 - In the same test, the 4B model ran out of memory at 1M context.
 
 > Community-measured, not an official performance claim. Source: [#5](https://github.com/XHToken/Spark-X2.5/issues/5)
+
+### 9. How do I run it directly with Ollama, LM Studio, Unsloth or a phone app?
+
+These tools now support Spark-X2.5 natively, so you no longer need to build a fork or replace the runtime:
+
+- **Ollama**: update to **v0.34.1 or later** (native support since 2026-09-15), then run:
+
+  ```bash
+  ollama run SparkLLM/Spark-X2.5-1.7B
+  # or
+  ollama run SparkLLM/Spark-X2.5-4B
+  ```
+
+  Both models in the Ollama library currently have a single `latest` tag with unquantized weights (about 8.2 GB for 4B). If VRAM or RAM is limited, have Ollama pull an official GGUF quantization from Hugging Face instead, for example `ollama run hf.co/XHToken/Spark-X2.5-4B-GGUF:Q4_K_M`.
+- **LM Studio**: 0.4.0 or later. Search for "Spark-X2.5", download it and start chatting; from the command line, use `lms chat spark-x2.5`.
+- **Unsloth Studio**: the latest version supports native Spark-X2.5 GGUF inference.
+- **PocketPal AI**: the iOS (App Store) and Android (Google Play) apps support Spark-X2.5 natively for on-device use.
+
+> Source: [README release log and local-run instructions](https://github.com/XHToken/Spark-X2.5#release).
+
+### 10. VRAM or RAM is limited. Which version should I use? Is the file size the memory I need?
+
+Official GGUF file sizes:
+
+| Model | Q4_K_M | Q8_0 | Unquantized (BF16) |
+| --- | ---: | ---: | ---: |
+| Spark-X2.5-4B | 2.6 GB | 4.4 GB | 8.2 GB |
+| Spark-X2.5-1.7B | 1.1 GB | 1.8 GB | 3.4 GB |
+
+- Download **one** quantized file for your runtime; you do not need every variant.
+- File size is **not** the memory you need. The runtime also allocates memory for the KV cache and other context state, and this grows with context length. On small GPUs, limit the context length first (for example `-c` in llama.cpp or `num_ctx` in Ollama).
+- With around 4 GB of VRAM, start with 4B `Q4_K_M` or 1.7B `Q8_0`. If the model does not fit, the runtime may fall back to CPU inference, which is much slower.
+- For vLLM or SGLang, FP8 and INT8 weights are also available on Hugging Face.
+
+> Source: file lists of [Spark-X2.5-4B-GGUF](https://huggingface.co/XHToken/Spark-X2.5-4B-GGUF/tree/main) and [Spark-X2.5-1.7B-GGUF](https://huggingface.co/XHToken/Spark-X2.5-1.7B-GGUF/tree/main); community support groups.
+
+### 11. How much context can I run with 16 GB of VRAM?
+
+Community experience: a quantized 4B model with a **Q8-quantized KV cache** reaches about **500K** tokens of context in 16 GB of VRAM. The actual limit depends on the inference framework, quantization and concurrency, so measure it in your own environment. There is no long-context data yet for phones and other low-memory edge devices; contributions are welcome.
+
+> Community report, not an official performance claim. Source: community support groups.
+
+### 12. A tool-calling agent such as OpenClaw says the model does not support tools
+
+A community user connecting through Ollama (2026-09-08) found that the model listed only the `completion` capability and not `tools`, so it could be used for plain chat but not to drive a tool-calling agent. Their server was also CPU-only, at about 80 seconds per response, which is too slow for multi-step agent loops.
+
+For tool calling, use an OpenAI-compatible server with the tool-call parser configured:
+
+- **SGLang**: the README launch example already includes `--tool-call-parser spark25`;
+- **vLLM**: install the [Spark plugin](https://github.com/XHToken/Spark-plugin) and start with `--enable-auto-tool-choice --tool-call-parser spark25` (the parser name is `spark25`, not `spark2_5`).
+
+If you verify tool calling on Ollama v0.34.1+, please [open an issue](https://github.com/XHToken/Spark-X2.5/issues/new) with the result.
+
+> Source: community support groups; [README SGLang example](https://github.com/XHToken/Spark-X2.5#sglang); [Spark-plugin README](https://github.com/XHToken/Spark-plugin#readme).
+
+### 13. In everyday chat, thinking mode sometimes loops, questioning itself repeatedly
+
+Thinking is on by default. Community users report that in everyday Q&A it occasionally keeps questioning itself in a loop, and that answers are more stable with thinking turned off. For requests that do not need extended reasoning, disable it per request:
+
+```json
+"chat_template_kwargs": {"enable_thinking": false}
+```
+
+This matches the advice in entry 4 to turn thinking off for simple extraction tasks. If you can reproduce the loop reliably, please [open an issue](https://github.com/XHToken/Spark-X2.5/issues/new) with a minimal prompt, the model revision, your inference framework and the raw output.
+
+> Source: [README note on disabling thinking](https://github.com/XHToken/Spark-X2.5#sglang); community support groups.
 
 ---
 
