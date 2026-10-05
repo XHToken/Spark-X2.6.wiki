@@ -6,7 +6,7 @@
 
 This FAQ collects common questions, maintainer answers and community reports. It was first migrated from [issue #10](https://github.com/XHToken/Spark-X2.5/issues/10) and is updated with recurring questions from the community support groups. Follow each source link for the environment, limitations and ongoing discussion.
 
-最后核对 / Last checked: 2026-09-29.
+最后核对 / Last checked: 2026-10-06.
 
 ---
 
@@ -26,8 +26,9 @@ cd ./Spark-plugin && pip install .
 - 插件仓库：https://github.com/XHToken/Spark-plugin
 - PyPI：https://pypi.org/project/vllm-spark2-5-plugin
 - **昇腾（Ascend）环境**建议加 `--no-deps` 安装，避免覆盖镜像内已有的 vLLM-Ascend。
+- 官方 Docker 镜像 `vllm/vllm-openai` 也是如此：直接挂载模型启动会无法加载，需要先在容器内安装插件（或基于该镜像构建一个装好插件的镜像）。
 
-> 来源：[#6](https://github.com/XHToken/Spark-X2.5/issues/6)
+> 来源：[#6](https://github.com/XHToken/Spark-X2.5/issues/6)；[Spark-X2.5-4B Discussion #23](https://huggingface.co/XHToken/Spark-X2.5-4B/discussions/23)
 
 ### 2. llama.cpp 报 `unknown model architecture: 'spark2_5'`
 
@@ -155,9 +156,9 @@ Spark-X2.5 的支持**尚未合入上游 LLaMA-Factory**，请使用官方 fork�
 - **SGLang**：README 中的启动示例已包含 `--tool-call-parser spark25`；
 - **vLLM**：安装 [Spark 插件](https://github.com/XHToken/Spark-plugin)后，启动时加上 `--enable-auto-tool-choice --tool-call-parser spark25`（解析器名称是 `spark25`，不是 `spark2_5`）。
 
-如果你在 Ollama v0.34.1+ 上验证了工具调用，欢迎[提交 issue](https://github.com/XHToken/Spark-X2.5/issues/new) 反馈结果。
+**更新（2026-10）**：在 Ollama 0.35.0 上，用官方 `Q4_K_M` GGUF 创建的模型（Modelfile 中只有 `FROM Spark-X2.5-1.7B-Q4_K_M.gguf`）实测：`/api/show` 返回的 capabilities 包含 `tools`、`thinking` 和 `completion`，`/api/chat` 带工具调用时能正常返回 `tool_calls`。也就是说，新版 Ollama 上的工具调用本身是可用的。不过 ollama.com 上 `SparkLLM/Spark-X2.5-*` 的模型页目前没有显示 `tools` / `thinking` 标记，按工具调用筛选时搜不到，这一点在 [#13](https://github.com/XHToken/Spark-X2.5/issues/13) 中跟进。
 
-> 来源：社区交流群反馈；[README SGLang 部署示例](https://github.com/XHToken/Spark-X2.5#sglang)；[Spark-plugin README](https://github.com/XHToken/Spark-plugin#readme)。
+> 来源：社区交流群反馈；[#13](https://github.com/XHToken/Spark-X2.5/issues/13)；[README SGLang 部署示例](https://github.com/XHToken/Spark-X2.5#sglang)；[Spark-plugin README](https://github.com/XHToken/Spark-plugin#readme)。
 
 ### 13. 日常对话时 thinking 会反复自问、陷入循环？
 
@@ -167,7 +168,7 @@ thinking 默认开启。社区用户反馈，在日常问答中它偶尔会反�
 "chat_template_kwargs": {"enable_thinking": false}
 ```
 
-这与第 4 条"简单信息提取任务建议关闭 thinking"的结论一致。如果能稳定复现循环，请附最小 prompt、模型版本、推理框架与原始输出[提交 issue](https://github.com/XHToken/Spark-X2.5/issues/new)。
+这与第 4 条"简单信息提取任务建议关闭 thinking"的结论一致。另有用户反馈，在 `Q4_K_M` 量化、128K 上下文下开启 thinking 做编码任务时，模型会在细节决策上反复"语义循环"，浪费上万 token（[Spark-X2.5-4B Discussion #26](https://huggingface.co/XHToken/Spark-X2.5-4B/discussions/26)）；这类场景可以对比 `Q8_0` 量化或关闭 thinking 的表现。如果能稳定复现循环，请附最小 prompt、模型版本、推理框架与原始输出[提交 issue](https://github.com/XHToken/Spark-X2.5/issues/new)。
 
 > 来源：[README 关于关闭 thinking 的说明](https://github.com/XHToken/Spark-X2.5#sglang)；社区交流群反馈。
 
@@ -189,8 +190,9 @@ cd ./Spark-plugin && pip install .
 - Plugin repo: https://github.com/XHToken/Spark-plugin
 - PyPI: https://pypi.org/project/vllm-spark2-5-plugin
 - On **Ascend**, install with `--no-deps` so the plugin does not overwrite the vLLM-Ascend build already in the image.
+- The official `vllm/vllm-openai` Docker image is no exception: mounting the model and starting it directly fails to load. Install the plugin inside the container first, or build an image on top of it with the plugin installed.
 
-> Source: [#6](https://github.com/XHToken/Spark-X2.5/issues/6)
+> Source: [#6](https://github.com/XHToken/Spark-X2.5/issues/6); [Spark-X2.5-4B Discussion #23](https://huggingface.co/XHToken/Spark-X2.5-4B/discussions/23)
 
 ### 2. llama.cpp reports `unknown model architecture: 'spark2_5'`
 
@@ -318,9 +320,9 @@ For tool calling, use an OpenAI-compatible server with the tool-call parser conf
 - **SGLang**: the README launch example already includes `--tool-call-parser spark25`;
 - **vLLM**: install the [Spark plugin](https://github.com/XHToken/Spark-plugin) and start with `--enable-auto-tool-choice --tool-call-parser spark25` (the parser name is `spark25`, not `spark2_5`).
 
-If you verify tool calling on Ollama v0.34.1+, please [open an issue](https://github.com/XHToken/Spark-X2.5/issues/new) with the result.
+**Update (2026-10)**: on Ollama 0.35.0, a model built from the official `Q4_K_M` GGUF (a Modelfile containing only `FROM Spark-X2.5-1.7B-Q4_K_M.gguf`) reports `tools`, `thinking` and `completion` in the capabilities from `/api/show`, and `/api/chat` with a tool returns proper `tool_calls`. In other words, tool calling itself works on recent Ollama. However, the `SparkLLM/Spark-X2.5-*` model pages on ollama.com do not show a `tools` / `thinking` badge yet, so the models are missing from the tools filter; this is tracked in [#13](https://github.com/XHToken/Spark-X2.5/issues/13).
 
-> Source: community support groups; [README SGLang example](https://github.com/XHToken/Spark-X2.5#sglang); [Spark-plugin README](https://github.com/XHToken/Spark-plugin#readme).
+> Source: community support groups; [#13](https://github.com/XHToken/Spark-X2.5/issues/13); [README SGLang example](https://github.com/XHToken/Spark-X2.5#sglang); [Spark-plugin README](https://github.com/XHToken/Spark-plugin#readme).
 
 ### 13. In everyday chat, thinking mode sometimes loops, questioning itself repeatedly
 
@@ -330,7 +332,7 @@ Thinking is on by default. Community users report that in everyday Q&A it occasi
 "chat_template_kwargs": {"enable_thinking": false}
 ```
 
-This matches the advice in entry 4 to turn thinking off for simple extraction tasks. If you can reproduce the loop reliably, please [open an issue](https://github.com/XHToken/Spark-X2.5/issues/new) with a minimal prompt, the model revision, your inference framework and the raw output.
+This matches the advice in entry 4 to turn thinking off for simple extraction tasks. Another user reported that with `Q4_K_M`, a 128K context and thinking enabled, the model got stuck in "semantic loops" over small decisions in a coding task and wasted more than 10K tokens ([Spark-X2.5-4B Discussion #26](https://huggingface.co/XHToken/Spark-X2.5-4B/discussions/26)); in such cases, compare against `Q8_0` or thinking turned off. If you can reproduce the loop reliably, please [open an issue](https://github.com/XHToken/Spark-X2.5/issues/new) with a minimal prompt, the model revision, your inference framework and the raw output.
 
 > Source: [README note on disabling thinking](https://github.com/XHToken/Spark-X2.5#sglang); community support groups.
 
