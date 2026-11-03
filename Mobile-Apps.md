@@ -19,6 +19,23 @@
 | LocalAI（Apex Creators） | Android | Spark-X2.6 · 4B / 1.7B | 已登记应用分发线索 |
 | IllAIra CLM | Android 7.0+ · beta | Spark-X2.5 4B | 官方历史版本说明 |
 
+## 企业与商业产品应用案例
+
+以下 7 项同时收录于两站的企业与商业产品应用案例栏目。分类依据产品接入公开证据，不据此推导企业客户部署规模、用户数量或商业收益。
+
+| 产品 | 栏目分类 |
+|---|---|
+| PocketPal AI | 手机应用产品接入 |
+| LlamaPal | 手机应用产品接入 |
+| Local LLM: On-Device（Tony） | 手机应用产品接入 |
+| AIでチャット | 手机应用产品接入 |
+| LocalEngine: Think Tank | 产品接入（历史版本） |
+| LocalAI（Apex Creators） | 商业应用分发线索 |
+| IllAIra CLM | Beta 产品接入 |
+
+TokenSpark 属于官方应用体验；Local-LLM（Leo00703）和微玄保留在开源应用与社区生态，暂不归为商业产品案例。
+
+
 ## TokenSpark 官方 Android 体验版
 
 **Android 8.0+ · Spark-X2.5 · 1.7B / 4B**
