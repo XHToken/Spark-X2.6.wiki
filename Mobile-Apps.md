@@ -1,8 +1,8 @@
 # Spark 手机 App 应用案例 / Mobile apps
 
-核验截至 **2026-11-03 18:29 北京时间**。
+核验截至 **2026-11-03 18:39 北京时间**。
 
-9 个公开手机应用案例；按官方入口、模型配置、商店说明与开发者展示区分，未独立安装实测。检索受搜索引擎索引、平台与分页限制，非全网穷尽。
+10 个公开手机应用案例；按官方入口、模型配置、商店说明与开发者展示区分，未独立安装实测。检索受搜索引擎索引、平台与分页限制，非全网穷尽。
 
 模型下载通常需要联网；已下载模型的本地聊天与联网搜索分别说明。应用整体的视觉、语音功能不自动属于 Spark 文本模型。
 
@@ -10,13 +10,14 @@
 |---|---|---|---|
 | TokenSpark 官方 Android 体验版 | Android 8.0+ | Spark-X2.5 · 1.7B / 4B | 官方体验入口 |
 | PocketPal AI | Android / iOS | Spark-X2.5 · 4B / 1.7B · Q4_K_M | 应用配置与官方评测 |
-| LlamaPal | Android | Spark-X2.5 4B | 开发者发布与应用展示 |
+| LlamaPal | Android 9+ · arm64 | Spark-X2.5 4B | 开发者发布与应用展示 |
 | Local LLM: On-Device（Tony） | iPhone · iOS 17+ | Spark-X2.6 4B | 商店版本说明与开发者演示 |
 | AIでチャット | iPhone / iPad | Spark-X2.5 / X2.6 · 4B / 1.7B | 商店官方模型清单 |
 | LocalEngine: Think Tank | iPhone / iPad · iOS 17+ | Spark-X2.6 4B | 商店历史版本说明 |
 | Local-LLM（Leo00703） | Android 11+ · arm64 | Spark-X2.5 / X2.6 · 1.7B / 4B | 开源项目明确支持清单 |
 | Weixuan / 微玄 | Android 14+ · arm64 | Spark-X2.5 4B · Q4_K_M | 开源项目模型市场 |
 | LocalAI（Apex Creators） | Android | Spark-X2.6 · 4B / 1.7B | 已登记应用分发线索 |
+| IllAIra CLM | Android 7.0+ · beta | Spark-X2.5 4B | 官方历史版本说明 |
 
 ## TokenSpark 官方 Android 体验版
 
@@ -60,15 +61,15 @@ PocketPal 准确率与 GGUF 文件大小前沿；不是手机运行内存或耗�
 
 ## LlamaPal
 
-**Android · Spark-X2.5 4B**
+**Android 9+ · arm64 · Spark-X2.5 4B**
 
 开发者展示在安卓手机离线运行 Spark-X2.5 4B，并指引到 Google Play 搜索 LlamaPal。
 
 开发者 @vishistvv 原帖与配图明确写出模型名称及应用内模型卡。原帖北京时间 2026-10-30 17:07:05（原始 UTC 09:07:05）。
 
-**适用条件：** 配图中的 2.4 GB、4 GB RAM、约 18 words/s 为开发者宣传，缺设备与完整测试条件；不转述为独立实测，不把 words/s 当作 tokens/s。商店精确包名仍待补核。
+**适用条件：** 配图中的 2.4 GB、4 GB RAM、约 18 words/s 为开发者宣传，缺设备与完整测试条件；不转述为独立实测，不把 words/s 当作 tokens/s。Google Play 列出包名 com.vishistv.llamapal，建议多数模型使用 6GB+ RAM；免费聊天与可选 Pro/广告区分。
 
-[开发者原帖](https://x.com/vishistvv/status/2116094527522152863) · [原始配图](https://pbs.twimg.com/media/HV3gwOPaYAAjYhU?format=jpg&name=large)
+[开发者原帖](https://x.com/vishistvv/status/2116094527522152863) · [原始配图](https://pbs.twimg.com/media/HV3gwOPaYAAjYhU?format=jpg&name=large) · [Google Play 正式入口](https://play.google.com/store/apps/details?id=com.vishistv.llamapal)
 
 ![LlamaPal 开发者原始海报：其中速度与资源数字为作者自述，未独立复测。](https://raw.githubusercontent.com/FenjuFu/xhtoken-images/8e67c2dadf3dee4045e5d6ac1d501e9be47dcc82/images/spark-mobile-apps-20261103/llamapal.jpg)
 
@@ -150,13 +151,25 @@ App Store 历史 v0.6.8 说明明确新增 Spark X2.6 4B，列出约 3.8 GB 下�
 
 [团队分发说明](https://huggingface.co/weareapexcreators) · [4B 模型](https://huggingface.co/weareapexcreators/Spark-X2.6-4B-LocalAI) · [Google Play](https://play.google.com/store/apps/details?id=com.ApexCreator.localaiapp&hl=en_US)
 
+## IllAIra CLM
+
+**Android 7.0+ · beta · Spark-X2.5 4B**
+
+本地聊天与个人知识/记忆工具，官网提供 Android APK；应用同时支持其他平台与联网模型。
+
+2026-11-03 官网下载页的历史说明明确：v0.1.136 新增 Spark-X2.5 4B 手机端模型。当前下载页显示 Android beta v0.1.157。
+
+**适用条件：** Spark 支持证据为官方历史版本说明，未安装核验当前目录和运行表现；不把网页版、云端模型或整体产品功能当作 Spark 本地能力。历史版本具体发布时间未披露，保留空缺。
+
+[官方下载与历史说明](https://illaira.com/download) · [中文入口](https://illaira.com/zh/download)
+
 ## 检索与更新
 
 每日检索沿用北京时间 10:17 的 GitHub Actions，覆盖 Spark-X2.5 / X2.6 与 Android、iPhone、App Store、Google Play、DSpark 等组合词，并复查官方页面、公开模型配置和开发者原帖。两站“企业与商业产品 · 每日检索”持续更新发现记录；本 Wiki 的人工核验案例有独立核验时间，新发现须复核后收录。
 
-本轮完成 9 个案例的公开证据整理，6 张原图留存（TokenSpark 1 张、PocketPal 3 张、LlamaPal 1 张、Local LLM 原视频封面 1 张）。搜索引擎结果不是全网全集。
+本轮完成 10 个案例的公开证据整理，6 张原图留存（TokenSpark 1 张、PocketPal 3 张、LlamaPal 1 张、Local LLM 原视频封面 1 张）。搜索引擎结果不是全网全集。
 
-仍待补充 4 类证据：LlamaPal 的精确 Google Play 包名；LocalEngine 当前应用内 Spark 目录；9 个应用的独立安装与设备测试；部分历史商店版本的精确发布时间。X 两条原帖时间已核实到秒；AIでチャット v1.0.21 使用 Apple 官方秒级发布时间。历史页面缺时分时不填默认时间。
+仍待补充 3 类证据：LocalEngine 当前应用内 Spark 目录；本页应用的独立安装与设备测试；PocketPal、Local LLM、LocalEngine、IllAIra 等历史页面/版本的精确发布时间。X 两条原帖时间已核实到秒；AIでチャット v1.0.21 使用 Apple 官方秒级发布时间。历史页面缺时分时不填默认时间。
 
 PocketPal 原页未披露 2026-10-05 新增评测行的具体时分；当前页面说明工作站评测条件，本页保留原图。其他通用 GGUF 客户端、未具名 LiteRT 测试与桌面应用不按已核手机 App 案例收录。
 
