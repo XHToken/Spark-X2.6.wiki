@@ -11,7 +11,7 @@ Model downloads usually require internet access. Local chat with downloaded mode
 | App | Platform | Spark version | Evidence |
 |---|---|---|---|
 | TokenSpark official Android demo | Android 8.0+ | Spark-X2.5 · 1.7B / 4B | Official demo download |
-| PocketPal AI | Android / iOS | Spark-X2.5 · 4B / 1.7B · Q4_K_M | App configurations and official evaluation |
+| PocketPal AI | Android / iOS | Spark-X2.6 default · Spark-X2.5 4B / 1.7B GGUF | XHToken announcement, app configurations and evaluation |
 | LlamaPal | Android 9+ · arm64 | Spark-X2.5 4B | Developer announcement and demonstration |
 | Local LLM: On-Device (Tony) | iPhone · iOS 17+ | Spark-X2.6 4B | Store release notes and developer demo |
 | AIでチャット | iPhone / iPad | Spark-X2.5 / X2.6 · 4B / 1.7B | Official store model list |
@@ -53,9 +53,11 @@ TokenSpark official Android section: the existing Spark X2.5 demo.
 
 ## PocketPal AI
 
-**Android / iOS · Spark-X2.5 · 4B / 1.7B · Q4_K_M**
+**Android / iOS · Spark-X2.6 default model**
 
-A local AI assistant with two official Spark GGUF models in its device recommendation configurations. Web search and webpage reading are separate online features.
+On November 5, 2026, XHToken announced that PocketPal AI had made Spark-X2.6 its default model. Download PocketPal AI for iOS or Android. [XHToken announcement](https://huggingface.co/XHToken) · [App Store](https://apps.apple.com/us/app/pocketpal-ai/id6502579498) · [Google Play](https://play.google.com/store/apps/details?id=com.pocketpalai)
+
+**Earlier Spark-X2.5 integration and evaluation.** PocketPal included the official 4B and 1.7B Q4_K_M files in its device recommendations. Web search and webpage reading are separate online features.
 
 The pinned Android and iOS rules list both models. In a web-search evaluation covering 80 recent facts with 399 question variants, the 4B model scored 0.89 and the 1.7B model 0.87; their GGUF files are approximately 2.6 GB and 1.1 GB. Both lie on the accuracy–file-size Pareto frontier.
 
@@ -196,7 +198,7 @@ Images are original user-provided screenshots and developer media, not redrawn g
 | 应用 | 平台 | Spark 版本 | 证据类型 |
 |---|---|---|---|
 | TokenSpark 官方 Android 体验版 | Android 8.0+ | Spark-X2.5 · 1.7B / 4B | 官方体验入口 |
-| PocketPal AI | Android / iOS | Spark-X2.5 · 4B / 1.7B · Q4_K_M | 应用配置与官方评测 |
+| PocketPal AI | Android / iOS | 默认 Spark-X2.6 · Spark-X2.5 4B / 1.7B GGUF | XHToken 公告、应用配置与评测 |
 | LlamaPal | Android 9+ · arm64 | Spark-X2.5 4B | 开发者发布与应用展示 |
 | Local LLM: On-Device（Tony） | iPhone · iOS 17+ | Spark-X2.6 4B | 商店版本说明与开发者演示 |
 | AIでチャット | iPhone / iPad | Spark-X2.5 / X2.6 · 4B / 1.7B | 商店官方模型清单 |
@@ -241,9 +243,11 @@ TokenSpark 官网 Android 区：原有 Spark X2.5 体验版。
 
 #### PocketPal AI
 
-**Android / iOS · Spark-X2.5 · 4B / 1.7B · Q4_K_M**
+**Android / iOS · 默认模型 Spark-X2.6**
 
-本地 AI 助手，两款官方 GGUF 进入设备推荐配置；联网搜索与网页阅读是独立联网功能。
+2026 年 11 月 5 日，XHToken 宣布 PocketPal AI 已将 Spark-X2.6 设为默认模型。iOS 用户可从 App Store 下载，Android 用户可从 Google Play 下载。[XHToken 公告](https://huggingface.co/XHToken) · [App Store](https://apps.apple.com/us/app/pocketpal-ai/id6502579498) · [Google Play](https://play.google.com/store/apps/details?id=com.pocketpalai)
+
+**Spark-X2.5 历史接入与评测。** 两款官方 Q4_K_M 文件（4B、1.7B）进入设备推荐配置。联网搜索与网页阅读是独立联网功能。
 
 固定提交的 Android/iOS 设备规则列出 Spark 两款模型。80 个新近事实（399 种问法）联网搜索评测：4B 0.89、1.7B 0.87，GGUF 文件约 2.6 / 1.1 GB；两款均处于准确率与文件大小的 Pareto 前沿。
 
