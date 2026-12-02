@@ -21,6 +21,8 @@ See the [model introduction](https://github.com/XHToken/Spark-X2.6/blob/X2.6/REA
 
 ### Local runtimes
 
+**How do I select Low or High in LM Studio?** Install the [SparkLLM model definition](https://lmstudio.ai/sparkllm/spark-x2.6-4b-reasoning) with `lms get sparkllm/spark-x2.6-4b-reasoning`. In a new chat select **Spark X2.6 4B Reasoning**. Switch **Think** off for a direct answer, or turn it on and click **High Reasoning** to choose **Low** or **High** (default). On Windows with LM Studio 0.4.29, Low stayed selected after visiting Library and reopening the same chat. The base GGUF entry exposed only Off/On. [Direct-import issue](https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2693)
+
 Start with the [official downloads](https://github.com/XHToken/Spark-X2.6/blob/X2.6/README.md#model-downloads) and [quick start](https://github.com/XHToken/Spark-X2.6/blob/X2.6/README.md#quickstart). Select the model size, quantization and file format supported by the chosen runtime.
 
 Apple Silicon users can start with [Spark-MLX-LLM](https://github.com/XHToken/Spark-MLX-LLM), which provides local generation, chat and an OpenAI-compatible server. [Mobile Apps](https://github.com/XHToken/Spark-X2.6/wiki/Mobile-Apps) collects phone-app examples. For troubleshooting, record available RAM/VRAM, model precision, runtime version, context length and concurrency; account for model weights, runtime and context memory.
@@ -163,6 +165,8 @@ Spark-X2.6-4B 和 1.7B 面向文本生成、代码、工具调用与 Agent 任�
 参见[模型介绍](https://github.com/XHToken/Spark-X2.6/blob/X2.6/README.md#introduction)、[4B 模型卡](https://huggingface.co/XHToken/Spark-X2.6-4B)和 [1.7B 模型卡](https://huggingface.co/XHToken/Spark-X2.6-1.7B)。
 
 ### 本地运行
+
+**LM Studio 里怎么选 Low 或 High？** 运行 `lms get sparkllm/spark-x2.6-4b-reasoning` 安装 [SparkLLM 模型配置](https://lmstudio.ai/sparkllm/spark-x2.6-4b-reasoning)，在新聊天中选择 **Spark X2.6 4B Reasoning**。关闭 **Think** 即为 Off；开启后，点击 **High Reasoning** 可选择 **Low** 或 **High**，默认 High。Windows 版 LM Studio 0.4.29 实测中，选 Low 后切到 Library，再回到同一聊天仍保留 Low。直接选择基础 GGUF 条目时只显示思考开关。[上游跟踪问题](https://github.com/lmstudio-ai/lmstudio-bug-tracker/issues/2693)
 
 从[官方下载](https://github.com/XHToken/Spark-X2.6/blob/X2.6/README.md#model-downloads)和[快速开始](https://github.com/XHToken/Spark-X2.6/blob/X2.6/README.md#quickstart)选择模型规模、量化方式与运行时支持的文件格式。
 
