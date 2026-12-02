@@ -10,6 +10,7 @@ Current guidance for **Spark-X2.6-4B and Spark-X2.6-1.7B**. [Spark-X2.5 historic
 - [Local runtimes](#local-runtimes)
 - [DSpark](#dspark)
 - [Task completion](#task-completion)
+- [Structured extraction with Spark-X2.6-4B](#structured-extraction-with-spark-x26-4b)
 - [Fine-tuning](#fine-tuning)
 
 ### Model capabilities
@@ -35,6 +36,44 @@ The published BF16 mean speedups are 2.14× on RTX 4090 / llama.cpp and 2.50× o
 Check that the final answer was delivered, the tool result was used correctly, and the output satisfies the application's rules. Retain the final output and stop reason, choose an appropriate thinking budget, and validate important calculations or decisions in application code.
 
 Spark-X2.5 community examples document [tool-use behavior](https://huggingface.co/XHToken/Spark-X2.5-4B/discussions/19) and [structured decisions](https://huggingface.co/XHToken/Spark-X2.5-1.7B/discussions/4). Their recorded model version identifies the scope of those experiments.
+
+### Structured extraction with Spark-X2.6-4B
+
+#### Why did a successful request return an empty JSON response?
+
+Check the stop reason alongside the final content and the reasoning field. One Ollama run returned `done_reason="length"`, an empty `message.content`, and generated text in `message.thinking`. The model spent its generation budget on reasoning before it could write the answer. With `think: false`, the author obtained valid JSON and reported 37.8 seconds for the run, down from 98 seconds. On an OpenAI-compatible endpoint, inspect `choices[0].finish_reason` and the fields in `choices[0].message`. [EvidenceFirst, entry #65](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/65)
+
+Record empty content as a generation failure. A complete object such as `{"amount": null}` can be a successful extraction when the source omits the amount. For a partial object that stopped on length, check the output cap and number of fields. For an apparently complete object that fails to parse, check for Markdown fences or surrounding text.
+
+#### Which setting should I use to extract fields from a document?
+
+For a first pass that copies stated values, start with thinking disabled. Define the expected types and how to represent missing values. In Crossfoot, a 20-field extraction with thinking enabled used 5,120 tokens in 441.4 seconds and produced zero characters of final JSON. The author used thinking off for extraction and low-effort thinking for a separate check of three or four disputed roles. [Crossfoot, entry #57](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/57)
+
+| Chat endpoint | JSON request settings |
+| --- | --- |
+| llama-server, OpenAI-compatible endpoint with a Spark template that supports the switch | Set `"chat_template_kwargs": {"enable_thinking": false}` at the top level. Set the output cap with `max_tokens`. |
+| Ollama native chat | Set `"think": false` at the top level. Entry #65 also used `"format": "json"` and set the output cap in `options.num_predict`. |
+
+In a Python dictionary, use `False`. When changing runtime or template, send the same input with each setting and compare the raw responses. [llama-server example #40](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/40) · [Ollama example #65](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/65)
+
+#### Will lower reasoning effort or a larger cap fix truncation?
+
+RumorAudit reported that the reasoning segment stayed open in four high-effort trials and two low-effort trials. A further low-effort run on case C10 also ended inside reasoning with a 2,048-token cap and temperature 0.6. For a mixed task, extract the source evidence first and send conflicting items for a separate review. To compare thinking modes, hold the input, template, sampling settings and output cap fixed. [RumorAudit, entry #50](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/50)
+
+#### How do I check that valid JSON contains the right answer?
+
+Track parsing, field correctness and the final decision separately. In RumorAudit’s final round, all ten responses parsed, the model reached the correct decision on nine, and a deterministic audit rule corrected the remaining decision. Another entry extracted the right date but omitted the responsible party and returned quotations with the wrong type. Check the actor, action, value, unit and cited source passage together. [RumorAudit #50](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/50) · [Library calendar #53](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/53)
+
+#### A controlled test with two invoices
+
+Four CPU runs used the official Q4_K_M GGUF (revision `9d716770ac7477776de5f891f70cdf98b003a5cd`), llama-server 0.7.0-dev, the GGUF chat template, temperature 0 and seed 42. Each prompt included invoice A for 18 USD and asked for invoice B’s numeric amount or `null` if missing. Each input was run twice with a deliberately short 16-token cap.
+
+| Invoice B in the source | Thinking disabled | Thinking enabled |
+| --- | --- | --- |
+| 31 EUR | `{"amount": 31}` · 8 tokens · stop | Empty final content · 16 tokens · length |
+| amount pending | `{"amount": null}` · 6 tokens · stop | Empty final content · 16 tokens · length |
+
+Both capped responses contained reasoning text. Choose the application’s output cap according to the fields and quotation lengths it must deliver. An earlier 64-token trial with thinking enabled reached the 300-second client timeout and yielded no complete response.
 
 ### Fine-tuning
 
@@ -114,6 +153,7 @@ The [historical X2.5 fine-tuning answer](https://github.com/XHToken/Spark-X2.6/w
 - [本地运行](#本地运行)
 - [DSpark 配置与加速](#dspark-配置与加速)
 - [任务完成检查](#任务完成检查)
+- [Spark-X2.6-4B 结构化提取](#spark-x26-4b-结构化提取)
 - [自有数据微调](#自有数据微调)
 
 ### 模型能力与输入
@@ -139,6 +179,47 @@ Apple Silicon 用户可从 [Spark-MLX-LLM](https://github.com/XHToken/Spark-MLX-
 检查最终答案是否交付、工具结果是否正确使用，以及输出是否满足应用规则。保留最终输出与停止原因，选择合适的思考预算，并通过应用代码校验关键计算或决策。
 
 Spark-X2.5 的社区案例记录了[工具调用行为](https://huggingface.co/XHToken/Spark-X2.5-4B/discussions/19)和[结构化决策](https://huggingface.co/XHToken/Spark-X2.5-1.7B/discussions/4)，其模型版本说明了对应实验的适用范围。
+
+### Spark-X2.6-4B 结构化提取
+
+适用于从已有文本提取金额、日期、引文等字段，并把结果交给程序解析的任务。以下案例来自 [HER Hack-Astron #8](https://github.com/XHToken/Spark-X2.6/issues/32)。
+
+#### 1. 请求成功，为什么 JSON 正文是空的？
+
+先看停止原因，再看生成内容去了哪里。法律文书核验作品的一次 Ollama 运行返回 `done_reason="length"`，`message.content` 长度为 0，生成内容全部在 `message.thinking`。这组信号说明思考用尽了生成预算。作者改用 `think: false` 后收到合法 JSON，报告的单次耗时从 98 秒降到 37.8 秒。[法律文书核验原帖 #65](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/65)
+
+排查时保存原始响应。OpenAI 兼容接口查看 `choices[0].finish_reason`、正文和推理字段，Ollama 查看 `done_reason`、`message.content` 和 `message.thinking`。正文已有半个 JSON 且因长度停止时，检查输出字段数量与生成上限。正文含完整对象却解析失败时，检查代码围栏或附加文字。把空正文记为生成失败，只有模型返回了约定结构且原文确实缺值时，才把相应字段记为 `null`。
+
+#### 2. 哪些提取任务适合先关闭思考？参数写在哪里？
+
+对照原文抄取确定字段时，可以先关闭思考，明确字段、类型和缺失值，再检查输出。Crossfoot 作者在一次 20 字段财报提取中开启思考，441.4 秒后触及 5,120 token 上限，最终 JSON 为 0 字符。作品随后把首轮提取设为关闭思考，只在复核 3–4 个可疑角色时启用低强度思考。[Crossfoot 原帖 #57](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/57)
+
+| 参赛项目使用的接口 | 请求设置 |
+| --- | --- |
+| llama-server 的 OpenAI 兼容接口，加载支持该开关的 Spark 聊天模板 | 在请求体顶层传 `"chat_template_kwargs": {"enable_thinking": false}`。输出上限用 `max_tokens`。 |
+| Ollama 原生聊天接口 | 在请求体顶层传 `"think": false`。#65 同时设置 `"format": "json"`，生成上限放在 `options.num_predict`。 |
+
+上表中的 `false` 是 HTTP JSON 写法，Python 字典中写 `False`。换运行时或模板后，用同一条输入实际切换一次开关，查看原始响应和停止原因。[llama-server 案例 #40](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/40) · [Ollama 案例 #65](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/65)
+
+#### 3. 调低思考强度或提高 token 上限就够了吗？
+
+传闻核验作品报告，默认高强度的 4 个样例和显式低强度的 2 个样例均未闭合思考段。另一次 C10 恢复实验把生成上限调到 2,048、温度调到 0.6，仍在思考段截断。这些试验支持先按任务拆分预算。首轮只提取原文证据，再把有冲突的条目交给单独的复核请求。需要比较模式时，固定输入、模板、采样参数和生成上限，只切换思考开关。[传闻核验原帖 #50](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/50)
+
+#### 4. 返回合法 JSON 后，怎样判断提取成功？
+
+分别统计能解析的响应、字段与原文相符的响应，以及最终业务判定正确的响应。#50 最终轮的 10 个样例全部返回合法 JSON，模型自身判对 9 个，确定性审计器纠正了 1 个顶层结论，最终系统判对 10 个。公告期限案例还出现过日期正确、责任主体留空、引文类型错误的输出。实际验收应同时检查字段类型、主体与动作、值与单位，以及引文能否在指定原文位置找到。[传闻核验 #50](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/50) · [公告期限 #53](https://huggingface.co/XHToken/Spark-X2.6-4B/discussions/53)
+
+
+#### 本机对照：相同预算下能否交付一个金额字段？
+
+使用官方 Spark-X2.6-4B-Q4_K_M.gguf（模型修订 9d716770ac7477776de5f891f70cdf98b003a5cd），在 WSL CPU 上运行 llama-server 0.7.0-dev，启用 GGUF 聊天模板。两个合成输入都包含发票 A 的干扰金额，任务只取发票 B。每个输入各跑两次，温度 0、seed 42、生成上限 16，只切换 enable_thinking。
+
+| 发票 B 原文 | 关闭思考时的正文 | 开启思考时的正文 |
+| --- | --- | --- |
+| 31 EUR | `{"amount": 31}`，正常停止 | 空，因长度停止 |
+| amount pending | `{"amount": null}`，正常停止 | 空，因长度停止 |
+
+开启思考的两次请求均产生推理文本，均用满 16 个生成 token。关闭思考时，两次请求都交付了与原文一致的字段。16 是为观察预算竞争而设的短上限，实际应用应按字段数和引文长度选择预算。此前另一次 64-token 试跑在开启思考时触发客户端 300 秒超时，未收到完整响应，未计入表中。
 
 ### 自有数据微调
 
