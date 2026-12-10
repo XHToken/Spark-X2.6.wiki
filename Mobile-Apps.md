@@ -1,6 +1,6 @@
 # Spark Mobile Apps
 
-English is the primary version. [中文参考](#中文参考) follows the English content.
+English is the primary version. [中文参考](#中文参考) follows the English content. See [Application Cases](https://github.com/XHToken/Spark-X2.6/wiki/Application-Cases) for other Spark integrations and evaluations.
 
 Evidence checked as of **2026-11-03 18:39 Beijing time (UTC+8)**. This language update does not constitute a new verification of the apps.
 
@@ -184,6 +184,8 @@ Images are original user-provided screenshots and developer media, not redrawn g
 ---
 
 ## 中文参考
+
+[应用案例总览](https://github.com/XHToken/Spark-X2.6/wiki/Application-Cases#中文)还收录了 Spark 的推理平台、桌面产品、微调工作流和技术评测。
 
 以下保留中文参考内容；英文版为本页主要内容。此次调整语言与顺序，不代表重新核验应用现状。
 
