@@ -12,3 +12,9 @@
 - [Spark-X2.5 · 历史问答](https://github.com/XHToken/Spark-X2.6/wiki/FAQ-X2.5)
 - [Downloads and quick start · 下载与快速开始](https://github.com/XHToken/Spark-X2.6/blob/X2.6/README.md)
 - [Issues · 问题反馈](https://github.com/XHToken/Spark-X2.6/issues)
+
+**Spark-X2.6 troubleshooting · 排障**
+
+- [Thinking and output budgets · 思考与输出预算](Thinking-Budget)
+- [Known subagent issues · 子任务已知问题](Subagent-Known-Issues)
+- [Evidence traceability examples · 证据追溯案例](Evidence-Traceability-Cases)
