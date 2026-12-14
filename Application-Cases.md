@@ -40,7 +40,7 @@ Explore where Spark-X2.6 and Spark-X2.5 appear in released products, model distr
 
 ## Community notebooks
 
-- <!-- spark-case:donvito-notebooks --> **donvito/notebooks** provides two Google Colab notebooks for Spark-X2.6, one for 4B and one for 1.7B. Both target a Colab T4 GPU and demonstrate chat with thinking enabled, a small coding task, and a loop that calls a tool and returns its result to the model. [4B notebook](https://github.com/donvito/notebooks/blob/f49a115c71658e1e71b4334523bf95e8ecf8e514/colab/Spark-X2.6-4B-on-device-agent.ipynb) · [1.7B notebook](https://github.com/donvito/notebooks/blob/f49a115c71658e1e71b4334523bf95e8ecf8e514/colab/Spark-X2.6-1.7B-on-device-agent.ipynb)
+- **donvito/notebooks** provides two Google Colab notebooks for Spark-X2.6, one for 4B and one for 1.7B. Both target a Colab T4 GPU and demonstrate chat with thinking enabled, a small coding task, and a loop that calls a tool and returns its result to the model. [4B notebook](https://github.com/donvito/notebooks/blob/f49a115c71658e1e71b4334523bf95e8ecf8e514/colab/Spark-X2.6-4B-on-device-agent.ipynb) · [1.7B notebook](https://github.com/donvito/notebooks/blob/f49a115c71658e1e71b4334523bf95e8ecf8e514/colab/Spark-X2.6-1.7B-on-device-agent.ipynb)
 
 ## Technical evaluations
 
@@ -84,7 +84,7 @@ Explore where Spark-X2.6 and Spark-X2.5 appear in released products, model distr
 
 ### 社区 Notebook
 
-- **donvito/notebooks** 提供 Spark-X2.6 4B 和 1.7B 两份 Google Colab Notebook，均面向 Colab T4 GPU，演示开启思考的对话、小型代码生成任务，以及调用工具并将结果交回模型的完整流程。[4B Notebook](https://github.com/donvito/notebooks/blob/f49a115c71658e1e71b4334523bf95e8ecf8e514/colab/Spark-X2.6-4B-on-device-agent.ipynb) · [1.7B Notebook](https://github.com/donvito/notebooks/blob/f49a115c71658e1e71b4334523bf95e8ecf8e514/colab/Spark-X2.6-1.7B-on-device-agent.ipynb) <!-- spark-case:donvito-notebooks -->
+- **donvito/notebooks** 提供 Spark-X2.6 4B 和 1.7B 两份 Google Colab Notebook，均面向 Colab T4 GPU，演示开启思考的对话、小型代码生成任务，以及调用工具并将结果交回模型的完整流程。[4B Notebook](https://github.com/donvito/notebooks/blob/f49a115c71658e1e71b4334523bf95e8ecf8e514/colab/Spark-X2.6-4B-on-device-agent.ipynb) · [1.7B Notebook](https://github.com/donvito/notebooks/blob/f49a115c71658e1e71b4334523bf95e8ecf8e514/colab/Spark-X2.6-1.7B-on-device-agent.ipynb)
 
 ### 技术评测
 
