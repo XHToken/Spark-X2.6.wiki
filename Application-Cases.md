@@ -2,7 +2,7 @@
 
 [中文](#中文) · [Mobile Apps](Mobile-Apps) · [Community report](https://spark-x25-community-report.vercel.app/#enterprise-adoption)
 
-Explore where Spark-X2.6 and Spark-X2.5 appear in released products, model distributions, and published technical evaluations. This index covers all 17 entries in the community report’s enterprise and commercial product section, which lists evidence through December 13, 2026. Each entry identifies the model and the type of evidence available.
+Explore where Spark-X2.6 and Spark-X2.5 appear in released products, model distributions, community notebooks, and published technical evaluations. This index includes all 17 entries from the community report’s enterprise and commercial product section, which lists evidence through December 13, 2026. Each entry identifies the model and the type of evidence available.
 
 ## Inference platforms and model distribution
 
@@ -38,6 +38,10 @@ Explore where Spark-X2.6 and Spark-X2.5 appear in released products, model distr
 
 **Inferentia SL / Rizzo AI Academy.** Rizzo Flow uses LoRA-tuned Spark-X2.5 4B and 1.7B models to turn text into boolean decisions, classifications, and scores. Inferentia publishes the code and model weights and teaches Rizzo Flow in a paid course. The public materials cover the tool and instructional use. [Pinned source](https://github.com/Rizzo-AI-Academy/rizzo-flow/tree/b9ba007ee4d2928bbab5b1d8bfe9009c3696b6de) · [Derived models](https://huggingface.co/rizzoaiacademy/rizzo-flow) · [Course](https://www.rizzoaiacademy.com/) <!-- spark-case:rizzo -->
 
+## Community notebooks
+
+- <!-- spark-case:donvito-notebooks --> **donvito/notebooks** provides two Google Colab notebooks for Spark-X2.6, one for 4B and one for 1.7B. Both target a Colab T4 GPU and demonstrate chat with thinking enabled, a small coding task, and a loop that calls a tool and returns its result to the model. [4B notebook](https://github.com/donvito/notebooks/blob/f49a115c71658e1e71b4334523bf95e8ecf8e514/colab/Spark-X2.6-4B-on-device-agent.ipynb) · [1.7B notebook](https://github.com/donvito/notebooks/blob/f49a115c71658e1e71b4334523bf95e8ecf8e514/colab/Spark-X2.6-1.7B-on-device-agent.ipynb)
+
 ## Technical evaluations
 
 | Team | Model and task | Published result and test conditions |
@@ -48,7 +52,7 @@ Explore where Spark-X2.6 and Spark-X2.5 appear in released products, model distr
 
 ## 中文
 
-本页收录[社区报告企业与商业产品应用板块](https://spark-x25-community-report.vercel.app/#enterprise-adoption)的全部 17 项，涵盖 Spark-X2.6 和 Spark-X2.5。报告证据截至 2026 年 12 月 13 日。
+本页收录[社区报告企业与商业产品应用板块](https://spark-x25-community-report.vercel.app/#enterprise-adoption)的全部 17 项及社区 Notebook 案例，涵盖 Spark-X2.6 和 Spark-X2.5。企业与商业产品板块的报告证据截至 2026 年 12 月 13 日。
 
 ### 推理平台与模型分发
 
@@ -77,6 +81,10 @@ Explore where Spark-X2.6 and Spark-X2.5 appear in released products, model distr
 ### 微调与结构化决策
 
 - **Inferentia SL／Rizzo AI Academy** 发布基于 Spark-X2.5 4B／1.7B 的 LoRA 微调项目 Rizzo Flow，用于布尔判断、分类和评分，源码与模型可下载，收费课程包含该工具。[固定版本源码](https://github.com/Rizzo-AI-Academy/rizzo-flow/tree/b9ba007ee4d2928bbab5b1d8bfe9009c3696b6de) · [衍生模型](https://huggingface.co/rizzoaiacademy/rizzo-flow) · [课程](https://www.rizzoaiacademy.com/) <!-- spark-case:rizzo -->
+
+### 社区 Notebook
+
+- **donvito/notebooks** 提供 Spark-X2.6 4B 和 1.7B 两份 Google Colab Notebook，均面向 Colab T4 GPU，演示开启思考的对话、小型代码生成任务，以及调用工具并将结果交回模型的完整流程。[4B Notebook](https://github.com/donvito/notebooks/blob/f49a115c71658e1e71b4334523bf95e8ecf8e514/colab/Spark-X2.6-4B-on-device-agent.ipynb) · [1.7B Notebook](https://github.com/donvito/notebooks/blob/f49a115c71658e1e71b4334523bf95e8ecf8e514/colab/Spark-X2.6-1.7B-on-device-agent.ipynb) <!-- spark-case:donvito-notebooks -->
 
 ### 技术评测
 
