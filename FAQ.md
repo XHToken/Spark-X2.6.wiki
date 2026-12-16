@@ -27,6 +27,15 @@ Start with the [official downloads](https://github.com/XHToken/Spark-X2.6/blob/X
 
 Apple Silicon users can start with [Spark-MLX-LLM](https://github.com/XHToken/Spark-MLX-LLM), which provides local generation, chat and an OpenAI-compatible server. [Mobile Apps](https://github.com/XHToken/Spark-X2.6/wiki/Mobile-Apps) collects phone-app examples. For troubleshooting, record available RAM/VRAM, model precision, runtime version, context length and concurrency; account for model weights, runtime and context memory.
 
+#### Why does WorkBuddy connect to Ollama but stall on a prompt?
+
+1. Run `ollama --version`, then `ollama list` and `ollama run <model-id>`. Use the exact installed name. The [official Ollama model](https://ollama.com/SparkLLM/Spark-X2.6-4B) includes a `q4_k_m` tag.
+2. Send a short, non-streaming text prompt to `http://127.0.0.1:11434/v1/chat/completions` and check HTTP status and `choices[0].message.content`. For a client on the same machine, use `http://127.0.0.1:11434/v1` as its OpenAI-compatible base URL. If the client demands a key for the local server, `ollama` is a placeholder. [Ollama's local API examples](https://docs.ollama.com/api/openai-compatibility#local-server-usage)
+3. In WorkBuddy, start a fresh chat and test the same prompt with tool calling disabled. If it works, re-enable tools separately and test with one small tool definition. In a December community case with Spark-X2.6-4B Q4_K_M, the direct endpoint returned HTTP 200 and the user recovered basic WorkBuddy chat by disabling tool calling. Tool-enabled performance and compatibility can vary by client and runtime version.
+4. If it still stalls, collect the Ollama and WorkBuddy versions, the quantization, the exact model name, `ollama ps`, and the matching server-log lines. On Windows, the log is typically `%LOCALAPPDATA%\Ollama\server.log`. [Ollama troubleshooting](https://docs.ollama.com/troubleshooting)
+
+For two GPUs, compare `ollama ps` and GPU utilization during an actual request. Ollama ordinarily keeps a model on one GPU when it fits. Benchmark prompt and generation speeds before changing GPU placement. [Ollama GPU scheduling](https://docs.ollama.com/faq#how-does-ollama-load-models-on-multiple-gpus)
+
 ### DSpark
 
 The [Spark-X2.6-4B DSpark model](https://huggingface.co/XHToken/Spark-X2.6-4B-DSpark-GGUF) is a 624M-parameter BF16 draft model paired with a Spark-X2.6-4B target. It proposes tokens for the target model to verify. Use the target and draft together with the runtime branch and commands documented in the model card.
@@ -171,6 +180,15 @@ Spark-X2.6-4B 和 1.7B 面向文本生成、代码、工具调用与 Agent 任�
 从[官方下载](https://github.com/XHToken/Spark-X2.6/blob/X2.6/README.md#model-downloads)和[快速开始](https://github.com/XHToken/Spark-X2.6/blob/X2.6/README.md#quickstart)选择模型规模、量化方式与运行时支持的文件格式。
 
 Apple Silicon 用户可从 [Spark-MLX-LLM](https://github.com/XHToken/Spark-MLX-LLM) 开始，它提供本地生成、交互聊天与 OpenAI 兼容服务；[手机应用案例](https://github.com/XHToken/Spark-X2.6/wiki/Mobile-Apps)集中介绍移动端入口。排查运行问题时，记录可用内存/显存、模型精度、运行时版本、上下文长度和并发数，并考虑模型权重、运行时及上下文的内存开销。
+
+#### WorkBuddy 能连接 Ollama，为什么发问一直等？
+
+1. 先记录 `ollama --version`，通过 `ollama list` 找到完整模型名，再用 `ollama run <模型名>` 测试。需要核对手动导入时，可对照[官方 Ollama 模型](https://ollama.com/SparkLLM/Spark-X2.6-4B)的 `q4_k_m` 标签。
+2. 向 `http://127.0.0.1:11434/v1/chat/completions` 发送一条短文本的非流式请求，查看 HTTP 状态和 `choices[0].message.content`。WorkBuddy 与 Ollama 在同一台机器时，OpenAI 兼容 Base URL 可填 `http://127.0.0.1:11434/v1`。客户端要求填写密钥时，可用 `ollama` 作本地占位值。[Ollama 本地接口示例](https://docs.ollama.com/api/openai-compatibility#local-server-usage)
+3. 在 WorkBuddy 新建会话，关闭工具调用后发送同一条短提示。如果恢复，再只启用工具调用，用一个简单工具复测。12 月一例 Spark-X2.6-4B Q4_K_M 群内反馈中，直接请求已返回 HTTP 200，用户关闭工具调用后确认可正常对话。
+4. 如仍然卡住，记录 Ollama 和 WorkBuddy 版本、量化规格、完整模型名、`ollama ps` 输出及本次请求对应的服务日志。Windows 日志通常在 `%LOCALAPPDATA%\Ollama\server.log`。[Ollama 排障文档](https://docs.ollama.com/troubleshooting)
+
+双显卡环境可在实际请求期间查看 `ollama ps` 和显卡占用。模型能装入单张显卡时，Ollama 通常会优先放在单卡上。调整分卡前后，用相同输入比较提示处理与生成速度。[Ollama 多显卡调度](https://docs.ollama.com/faq#how-does-ollama-load-models-on-multiple-gpus)
 
 ### DSpark 配置与加速
 
